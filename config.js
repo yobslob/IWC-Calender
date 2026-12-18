@@ -12,4 +12,4 @@ window.CALENDAR_FIREBASE = {
   appId: "1:170420011437:web:81dd98f4c9b344c2a86124"
 };
 
-window.CALENDAR_FIREBASE = null;
+// window.CALENDAR_FIREBASE = null;
