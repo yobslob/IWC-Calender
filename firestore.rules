@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // README, Live sharing step 5: list the Google accounts of everyone on the team, in lowercase.
+    function onTeam() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in [
+          "yogace1200@gmail.com",
+          "theindianwholesaleclub@gmail.com",
+          "biggies4films@gmail.com",
+          "souhard21@gmail.com",
+          "jollwin2000@gmail.com"
+        ];
+    }
+    match /{col}/{id} {
+      allow read, write: if onTeam()
+        && col in ['entries', 'members', 'campaigns', 'insights', 'slots', 'meta'];
+    }
+  }
+}
