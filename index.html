@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Production calendar</title>
+<meta name="claude:search" content="A content production calendar for an e-commerce media team. Plan videos and posts on a month grid that folds into a week view, colour-coded by production stage, grouped by campaign tags, assigned to team profiles, with platform do's and don'ts. Clean editorial look with serif dates, square edges and a glass side editor, similar to a newsroom planning board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>try{const t=localStorage.getItem('production-calendar:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <span class="brand">Production calendar</span>
+  <nav class="views" id="views">
+    <a href="#calendar" data-view-link="calendar">Calendar</a>
+    <a href="#insights" data-view-link="insights">Insights</a>
+  </nav>
+  <nav class="lib">
+    <button type="button" data-sheet="team">Team</button>
+    <button type="button" data-sheet="campaigns">Campaigns</button>
+    <button type="button" data-sheet="data">Import / export</button>
+  </nav>
+  <span class="sp"></span>
+  <div class="clocks" aria-label="Current time">
+    <span><small>New Jersey</small><b id="clk-nj"></b></span>
+    <span><small>New Delhi</small><b id="clk-del"></b></span>
+  </div>
+  <button type="button" class="theme" id="theme" aria-label="Switch colour theme"></button>
+  <button type="button" class="btn pri" id="newBtn" title="New piece (N)">New piece</button>
+</header>
+
+<div class="page" id="pg-calendar">
+  <main class="cal-main">
+    <div class="bar">
+      <h1 id="title"></h1>
+      <div class="nav">
+        <button type="button" id="prev" aria-label="Previous" title="Previous (←)"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <button type="button" id="today" title="Today (T)">Today</button>
+        <button type="button" id="next" aria-label="Next" title="Next (→)"><svg viewBox="0 0 16 16" width="16" height="16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      </div>
+      <div class="seg" id="seg" role="group" aria-label="View"><i></i><button type="button" data-v="month" title="Month (M)">Month</button><button type="button" data-v="week" title="Week (W)">Week</button></div>
+      <div class="search">
+        <input id="q" type="search" placeholder="Search titles, notes, campaigns, people" autocomplete="off" aria-label="Search">
+        <div class="results" id="results" hidden></div>
+      </div>
+    </div>
+    <div class="filters">
+      <div class="legend" id="legend"></div>
+      <div class="fsel" id="sel"></div>
+    </div>
+    <div class="wd" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+    <div class="grid" id="grid"></div>
+    <p class="keys">Calendar days follow New Jersey time · N new · / search · M month · W week · T today · ← → move · Ctrl Z undo</p>
+  </main>
+  <aside class="side">
+    <section class="agenda" id="agenda"></section>
+    <section class="tray" id="tray" data-tray></section>
+  </aside>
+</div>
+
+<div class="page" id="pg-insights" hidden>
+  <main class="ins-main" id="insights"></main>
+</div>
+
+<div class="scrim" id="scrim" data-close></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true"></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
